@@ -6,7 +6,7 @@ const userRouter = require('./routers/user')
 require('dotenv').config()
 
 const app = express()
-app.use(cors())
+app.use(cors({ limit: '1mb'}))
 app.use(express.json())
 app.use(express.static("public"));
 app.use('/images', express.static('images'))

@@ -7,20 +7,16 @@ const login = async (req, res, next) => {
     const user = await User.findOne({email})
 
     if(!user){
-        next(customError('email or password is not correct', 401))
+        throw customError('email or password is not correct', 401)
     }
 
     const pass = await user?.verifyPassword(password)
 
     if(!pass){
-        next(customError('error or password is not correct', 401))
+        throw customError('error or password is not correct', 401)
     }
 
-    const payload = {
-        id: user._id
-    }
-
-    const token = createToken(payload)
+    const token = createToken({id: user._id})
     await User.findByIdAndUpdate(user._id, {
         token 
     })
