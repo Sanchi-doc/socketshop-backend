@@ -10,7 +10,7 @@ const validation = (schema) => {
             error.massage = error.detail.map((d) => d.message).join('; ')
             return next(error)
         }
-        body = value
+       req.body = value
         next()
     }
 }

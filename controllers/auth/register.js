@@ -1,5 +1,5 @@
 const { User } = require('../../models/user')
-const createToken = require('../../utils/createToken')
+const { createToken } = require('../../utils/createToken')
 
 const register = async (req, res) => {
     const {name, email, password} = req.body

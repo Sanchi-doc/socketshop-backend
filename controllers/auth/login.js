@@ -1,5 +1,5 @@
 const { User } = require('../../models/user')
-const createToken = require('../../utils/createToken')
+const { createToken } = require('../../utils/createToken')
 const customError = require('../../utils/customError')
 
 const login = async (req, res, next) => {
